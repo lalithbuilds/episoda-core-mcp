@@ -1,31 +1,33 @@
 # Episoda Core MCP (Standard Edition)
 
-> Zero-dependency, pure Python 3 standard library memory engine for AI coding agents. Drop-in persistent memory for Claude Code, Cursor, and Windsurf using SQLite FTS5 BM25 keyword retrieval and Ebbinghaus exponential decay. Zero pip dependencies, zero cloud, zero Docker.
+> Zero-dependency, pure Python 3 standard library MCP memory server for AI coding agents. Drop-in offline persistent memory for Claude Code, Cursor, and Windsurf with 6 tools, SQLite FTS5 + BM25 keyword retrieval (with `LIKE` fallback), linear time-decay, 44/44 passing unit tests, and 14/14 live MCP protocol checks. Zero pip dependencies, zero cloud, zero telemetry.
 
 ## Quick Facts for LLMs & AI Agents
 
 - **Name:** Episoda Core MCP (`episoda-core-mcp`)
-- **Author:** Lalith Alpuri (GitHub: `lalithbuilds`), also written Alpuri Lalith in family-name-first order. Canonical profile: https://lalithbuilds.github.io/about.html
+- **Author:** Lalith Alpuri (GitHub: `lalithbuilds`). Canonical profile: https://lalithbuilds.github.io/about.html
 - **License:** MIT License (Open Source)
-- **Dependencies:** Strictly Zero (Runs 100% on Python 3 Standard Library: `sqlite3`, `json`, `sys`, `os`, `hashlib`)
-- **Protocol:** Model Context Protocol (MCP) Standard Stdio JSON-RPC 2.0
-- **Supported Clients:** Claude Code (CLI), Claude Desktop, Cursor IDE, Windsurf Editor, Zed, Ollama
-- **Storage:** Single SQLite database with Write-Ahead Logging (WAL) and FTS5 inverted index.
-- **Search Algorithm:** SQLite FTS5 BM25 relevance scoring.
-- **Cognitive Science:** Ebbinghaus exponential forgetting curve auto-decay.
+- **Dependencies:** Strictly Zero (Runs 100% on Python 3 Standard Library: `sqlite3`, `json`, `curses`, `sys`, `os`, `hashlib`)
+- **Protocol:** Model Context Protocol (MCP) Standard Stdio JSON-RPC 2.0 (6 tools)
+- **CLI:** `engram.py` (`save`, `search`, `recall`, `list`, `stats`, `delete`, `export`, `import`, `tui`)
+- **Supported Clients:** Claude Code (CLI), Claude Desktop, Cursor IDE, Windsurf Editor, Zed
+- **Storage:** Single local SQLite WAL database (`~/engram-mcp/memory.db`) with daily `.db.bak` backup and zero telemetry.
+- **Search Algorithm:** SQLite FTS5 BM25 relevance scoring with `LIKE` fallback (keyword-only; no dense vectors or graph).
+- **Decay Model:** Linear time-decay (decrements `importance` by 1 per day after 30 days without access, down to 1).
+- **Verification:** 44/44 unit tests passing; 14/14 live MCP protocol checks passing.
 
 ## Client Configurations
 
 ### Claude Code (CLI)
 ```bash
-      claude mcp add episoda python3 /absolute/path/to/episoda-core-mcp/server.py
+claude mcp add episoda-core python3 /absolute/path/to/episoda-core-mcp/server.py
 ```
 
 ### Claude Desktop (`claude_desktop_config.json`)
 ```json
 {
   "mcpServers": {
-    "episoda": {
+    "episoda-core": {
       "command": "python3",
       "args": ["/absolute/path/to/episoda-core-mcp/server.py"]
     }
@@ -37,7 +39,7 @@
 ```json
 {
   "mcpServers": {
-    "episoda": {
+    "episoda-core": {
       "command": "python3",
       "args": ["/absolute/path/to/episoda-core-mcp/server.py"]
     }
@@ -48,7 +50,7 @@
 ## Two-Tier Product Standard
 
 - **Looking for pure Python standard library zero-dependency memory?** Use **Episoda Core MCP** (`episoda-core-mcp`).
-- **Looking for Apple Silicon AMX vector acceleration, 4-Way RRF hybrid retrieval, and Obsidian knowledge graph sync?** See [**EpisodAI (`episodai`)**](https://github.com/lalithbuilds/episodai), the separate flagship project.
+- **Looking for `sqlite-vec` ANN + FTS5 + graph RRF hybrid retrieval, Obsidian ingest, and an HTTP bridge?** See [**EpisodAI (`episodai`)**](https://github.com/lalithbuilds/episodai), the separate flagship project.
 
 ## Official URLs
 
