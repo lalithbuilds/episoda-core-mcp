@@ -48,6 +48,7 @@ END;
 
 _SCHEMA_INITIALIZED = False
 _LAST_DECAY_RUN = 0
+_INITIALIZED = False
 
 
 def get_db(read_only=False):
@@ -89,7 +90,7 @@ def get_db(read_only=False):
             pass
         _SCHEMA_INITIALIZED = True
 
-    # Auto-decay and Backup: throttle to 1 hour
+    # Linear decay (-1 importance/day after 30 days without access, floor 1) and daily backup: throttle to 1 hour
     if not read_only and time.time() - _LAST_DECAY_RUN > 3600:
         conn.execute(
             "UPDATE memories SET importance = importance - 1, updated_at = ? WHERE importance > 1 AND julianday('now') - julianday(COALESCE(NULLIF(last_accessed_at, ''), created_at)) > 30 AND julianday('now') - julianday(updated_at) >= 1",
@@ -130,7 +131,7 @@ def now():
 
 
 def make_id(content):
-    return hashlib.sha1(f"{content}".encode()).hexdigest()[:12]
+    return hashlib.sha1(f"{content}".encode()).hexdigest()[:16]
 
 
 def like_contains(text):
@@ -458,10 +459,46 @@ def send(o):
     sys.stdout.flush()
 
 
+def _validate_tool_args(schema, args):
+    if not isinstance(args, dict):
+        return "arguments must be an object"
+    props = schema.get("properties", {})
+    for req in schema.get("required", []):
+        if req not in args or args[req] is None:
+            return f"missing required argument: {req}"
+        if props.get(req, {}).get("type") == "string":
+            if not isinstance(args[req], str) or not args[req].strip():
+                return f"invalid argument {req}: must be a non-empty string"
+    for key, val in args.items():
+        if val is None or key not in props:
+            continue
+        expected = props[key].get("type")
+        if expected == "string" and not isinstance(val, str):
+            return f"invalid argument {key}: expected string"
+        if expected == "integer" and (isinstance(val, bool) or not isinstance(val, int)):
+            return f"invalid argument {key}: expected integer"
+    return None
+
+
 def handle(msg):
+    global _INITIALIZED
     method = msg.get("method", "")
     mid_ = msg.get("id")
+    if msg.get("jsonrpc") != "2.0":
+        if mid_ is not None:
+            send(
+                {
+                    "jsonrpc": "2.0",
+                    "id": mid_,
+                    "error": {"code": -32600, "message": "Invalid Request: jsonrpc must be '2.0'"},
+                }
+            )
+        return None
+    if method == "ping":
+        send({"jsonrpc": "2.0", "id": mid_, "result": {}})
+        return None
     if method == "initialize":
+        _INITIALIZED = True
         send(
             {
                 "jsonrpc": "2.0",
@@ -473,7 +510,20 @@ def handle(msg):
                 },
             }
         )
-    elif method == "tools/list":
+        return None
+    if method in ("notifications/initialized", "notifications/cancelled"):
+        return None
+    if not _INITIALIZED:
+        if mid_ is not None:
+            send(
+                {
+                    "jsonrpc": "2.0",
+                    "id": mid_,
+                    "error": {"code": -32002, "message": "Server not initialized"},
+                }
+            )
+        return None
+    if method == "tools/list":
         send(
             {
                 "jsonrpc": "2.0",
@@ -493,12 +543,23 @@ def handle(msg):
     elif method == "tools/call":
         if mid_ is None:
             return None
-        p = msg.get("params") or {}
+        p = msg.get("params")
+        if p is None:
+            p = {}
+        if not isinstance(p, dict):
+            send(
+                {
+                    "jsonrpc": "2.0",
+                    "id": mid_,
+                    "error": {"code": -32602, "message": "Invalid params: params must be an object"},
+                }
+            )
+            return None
         tn = p.get("name", "")
-        ta = p.get("arguments") or {}
+        ta = p.get("arguments", {})
         if ta is None:
             ta = {}
-        if tn not in TOOLS:
+        if not isinstance(tn, str) or tn not in TOOLS:
             send(
                 {
                     "jsonrpc": "2.0",
@@ -506,7 +567,17 @@ def handle(msg):
                     "error": {"code": -32602, "message": f"Unknown: {tn}"},
                 }
             )
-            return
+            return None
+        err = _validate_tool_args(TOOLS[tn]["inputSchema"], ta)
+        if err:
+            send(
+                {
+                    "jsonrpc": "2.0",
+                    "id": mid_,
+                    "error": {"code": -32602, "message": f"Invalid params: {err}"},
+                }
+            )
+            return None
         try:
             r = TOOLS[tn]["fn"](ta)
             send(
@@ -530,10 +601,6 @@ def handle(msg):
                     },
                 }
             )
-    elif method in ("notifications/initialized", "notifications/cancelled"):
-        return None
-    elif method == "ping":
-        send({"jsonrpc": "2.0", "id": mid_, "result": {}})
     elif mid_ is not None:
         return {
             "jsonrpc": "2.0",

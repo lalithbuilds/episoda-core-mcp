@@ -342,19 +342,19 @@ class TestEngramCLI(unittest.TestCase):
 
 class TestServerUtils(unittest.TestCase):
     def test_make_id_basic(self):
-        # hashlib.sha1(b"test").hexdigest()[:12] is a94a8fe5ccb1
-        self.assertEqual(server.make_id("test"), "a94a8fe5ccb1")
+        # hashlib.sha1(b"test").hexdigest()[:16] is a94a8fe5ccb19ba6
+        self.assertEqual(server.make_id("test"), "a94a8fe5ccb19ba6")
 
     def test_make_id_empty_string(self):
-        # hashlib.sha1(b"").hexdigest()[:12] is da39a3ee5e6b
-        self.assertEqual(server.make_id(""), "da39a3ee5e6b")
+        # hashlib.sha1(b"").hexdigest()[:16] is da39a3ee5e6b4b0d
+        self.assertEqual(server.make_id(""), "da39a3ee5e6b4b0d")
 
     def test_make_id_non_string(self):
-        # hashlib.sha1(b"123").hexdigest()[:12] is 40bd00156308
-        self.assertEqual(server.make_id(123), "40bd00156308")
+        # hashlib.sha1(b"123").hexdigest()[:16] is 40bd001563085fc3
+        self.assertEqual(server.make_id(123), "40bd001563085fc3")
 
     def test_make_id_length(self):
-        self.assertEqual(len(server.make_id("some long string " * 100)), 12)
+        self.assertEqual(len(server.make_id("some long string " * 100)), 16)
 
     def test_make_id_deterministic(self):
         id1 = server.make_id("consistent input")

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.lalithbuilds/episoda-core-mcp",
+  "title": "Episoda Core MCP",
+  "description": "Zero-dependency pure-stdlib Python MCP memory server with 6 tools, SQLite FTS5 + BM25, and LIKE fallback.",
+  "repository": {
+    "url": "https://github.com/lalithbuilds/episoda-core-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "tools": [
+    "memory_auto_context",
+    "memory_smart_search",
+    "memory_save",
+    "memory_save_block",
+    "memory_delete",
+    "memory_stats"
+  ],
+  "stdio": {
+    "command": "python3",
+    "args": ["server.py"]
+  }
+}

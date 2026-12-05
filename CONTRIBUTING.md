@@ -1,47 +1,24 @@
-# Contributing to Engram MCP
+# Contributing to Episoda Core MCP
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=ff79c6&height=2&width=100%"/>
+Thank you for contributing! Episoda Core MCP is intentionally **zero-dependency pure Python 3 standard library**.
 
+## Setup & Verification
 
-Thanks for your interest in contributing! This project follows the **Ponytail Philosophy**: keep it minimal, stdlib-only, and zero-bloat.
+```bash
+git clone https://github.com/lalithbuilds/episoda-core-mcp.git
+cd episoda-core-mcp
+python3 -m pytest -q
+ruff check server.py engram.py tests/
+```
 
-## Ground Rules
+## Rules for Contributors
 
-1. **No new dependencies.** If it can't be done with Python's standard library, it probably shouldn't be done here.
-2. **Delete more than you add.** The best PRs remove unnecessary code.
-3. **YAGNI.** Don't add features "just in case." Only add what's needed right now.
+- **Zero third-party imports** in `server.py` and `engram.py` (enforced by CI).
+- **Every behavior-affecting change** must include a regression test in `tests/`.
+- **Conventional commits** (`fix:`, `feat:`, `docs:`, `test:`, `refactor:`).
 
-## How to Contribute
+## Good First Issues
 
-1. Fork the repo.
-2. Create a feature branch: `git checkout -b feat/your-feature`
-3. Make your changes. Keep them focused and small.
-4. Test manually with the CLI: `python3 engram.py stats`
-5. Commit with a clear message: `git commit -m "feat: add X"`
-6. Push and open a Pull Request.
-
-## What We're Looking For
-
-- Bug fixes
-- Performance improvements to SQLite queries
-- UI/UX improvements for the `tui` dashboard
-- Smarter heuristic conflict detection during memory saves
-- Documentation improvements
-- Test coverage
-
-## What We Won't Merge
-
-- PRs that add third-party dependencies
-- Features that increase complexity without clear justification
-- Code that doesn't follow the existing style
-
-## Code Style
-
-- Keep functions short and focused.
-- Use descriptive variable names where it matters, short ones where context is obvious.
-- No docstrings on internal functions (the code should be self-explanatory).
-- Follow the existing formatting patterns.
-
-## Questions?
-
-Open an issue. We'll get back to you.
+1. Add MCP `notifications/cancelled` cancellation-token tracking for in-flight search queries.
+2. Add `engram.py tui` keyboard shortcut help overlay (`?`).
+3. Add a CLI `--limit` validation test for `engram.py search` with `0` and negative values.
