@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <title>Episoda Core MCP — Zero-Dependency Persistent Memory for AI Agents</title>
-  <meta name="description" content="Zero-dependency Model Context Protocol (MCP) server for persistent AI agent memory. Pure Python 3 standard library, SQLite FTS5 BM25 search, zero cloud, zero Docker.">
+  <meta name="description" content="Zero-dependency Model Context Protocol (MCP) server for persistent AI agent memory. Pure Python 3 standard library, 6 tools, SQLite FTS5 BM25 search with LIKE fallback, 44/44 tests passing.">
   <meta name="keywords" content="mcp, model context protocol, claude code memory, cursor mcp, windsurf memory, zero dependency mcp, sqlite fts5, persistent agent memory">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="Lalith Alpuri">
@@ -16,12 +16,12 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lalithbuilds.github.io/episoda-core-mcp/">
   <meta property="og:title" content="Episoda Core MCP — Pure Python Stdlib Memory for AI Agents">
-  <meta property="og:description" content="Zero dependencies, pure Python standard library, SQLite FTS5 BM25 search. Drop-in persistence for Claude Code, Cursor, and Windsurf.">
+  <meta property="og:description" content="Zero dependencies, pure Python standard library, 6 MCP tools, SQLite FTS5 BM25 search, 44/44 tests passing.">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Episoda Core MCP — Zero-Dependency Persistent Memory for AI Agents">
-  <meta name="twitter:description" content="Zero-dependency MCP server for persistent AI agent memory. Pure Python 3 stdlib, SQLite FTS5 BM25 search, zero cloud, zero Docker.">
+  <meta name="twitter:description" content="Zero-dependency MCP server for persistent AI agent memory. Pure Python 3 stdlib, SQLite FTS5 BM25 search, 44/44 tests passing.">
   <meta name="twitter:creator" content="@lalithbuilds">
   <meta name="twitter:url" content="https://lalithbuilds.github.io/episoda-core-mcp/">
 
@@ -34,11 +34,11 @@
     "operatingSystem": "macOS, Linux, Windows",
     "applicationCategory": "DeveloperApplication",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "author": { "@type": "Person", "@id": "https://lalithbuilds.github.io/#person", "name": "Lalith Alpuri", "alternateName": ["Alpuri Lalith", "@lalithbuilds"], "url": "https://lalithbuilds.github.io/about.html", "sameAs": ["https://github.com/lalithbuilds", "https://www.linkedin.com/in/lalith-alpuri/"] },
-    "description": "Zero-dependency Model Context Protocol (MCP) server for persistent AI agent memory using pure Python standard library and SQLite FTS5.",
+    "author": { "@type": "Person", "@id": "https://lalithbuilds.github.io/#person", "name": "Lalith Alpuri", "url": "https://lalithbuilds.github.io/about.html", "sameAs": ["https://github.com/lalithbuilds", "https://www.linkedin.com/in/lalith-alpuri/"] },
+    "description": "Zero-dependency Model Context Protocol (MCP) server for persistent AI agent memory using pure Python standard library, SQLite FTS5 + BM25 with LIKE fallback, 6 tools, and 44/44 passing tests.",
     "license": "https://opensource.org/licenses/MIT",
-    "codeRepository": "https://github.com/lalithbuilds/episoda-core-mcp"
-    ,"keywords": "MCP server, local AI memory, SQLite FTS5, Claude Code memory, Cursor memory, offline agent memory, Python MCP"
+    "codeRepository": "https://github.com/lalithbuilds/episoda-core-mcp",
+    "keywords": "MCP server, local AI memory, SQLite FTS5, Claude Code memory, Cursor memory, offline agent memory, Python MCP"
   }
   </script>
 
@@ -47,9 +47,9 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      {"@type":"Question","name":"What is Episoda Core MCP?","acceptedAnswer":{"@type":"Answer","text":"Episoda Core MCP is a zero-dependency local memory server for AI coding agents. It speaks the Model Context Protocol over stdio and stores persistent context in SQLite FTS5."}},
-      {"@type":"Question","name":"Does Episoda Core MCP require a cloud API or Docker?","acceptedAnswer":{"@type":"Answer","text":"No. Episoda Core MCP runs locally with Python 3 standard-library modules and SQLite. It does not require a cloud API, vector database, Docker, or paid embeddings."}},
-      {"@type":"Question","name":"Which AI clients can use Episoda Core MCP?","acceptedAnswer":{"@type":"Answer","text":"Any MCP-compatible client can connect to it. The repository documents Claude Code, Claude Desktop, Cursor, Windsurf, Zed, and other stdio MCP clients."}}
+      {"@type":"Question","name":"What is Episoda Core MCP?","acceptedAnswer":{"@type":"Answer","text":"Episoda Core MCP is a zero-dependency local memory server for AI coding agents. It exposes 6 MCP tools over stdio, stores persistent context in SQLite FTS5 with BM25 and LIKE fallback, includes the engram.py CLI, and is verified by 44/44 unit tests and 14/14 live MCP protocol checks."}},
+      {"@type":"Question","name":"Does Episoda Core MCP require a cloud API or Docker?","acceptedAnswer":{"@type":"Answer","text":"No. Episoda Core MCP runs offline with Python 3 standard-library modules and local SQLite with zero telemetry."}},
+      {"@type":"Question","name":"Which AI clients can use Episoda Core MCP?","acceptedAnswer":{"@type":"Answer","text":"Any MCP-compatible client can connect to it, including Claude Code, Claude Desktop, Cursor, Windsurf, and Zed."}}
     ]
   }
   </script>
@@ -74,11 +74,11 @@
 <body>
   <div class="container">
     <h1>🧠 Episoda Core MCP</h1>
-    <p class="lead">Zero-dependency, pure Python 3 standard library memory substrate for AI coding agents.</p>
+    <p class="lead">Zero-dependency, offline pure Python 3 standard library MCP memory server (6 tools, SQLite FTS5+BM25 with LIKE fallback, 44/44 tests passing, 14/14 live MCP checks).</p>
 
     <div class="callout">
-      🚀 <strong>Looking for Apple Silicon AMX vector acceleration & knowledge graphs?</strong><br>
-      Check out <a href="https://lalithbuilds.github.io/episodai/">Episodai</a> — our flagship v2.1.0 engine with 4-Way RRF hybrid search.
+      🚀 <strong>Looking for sqlite-vec ANN + graph RRF hybrid search & Obsidian ingest?</strong><br>
+      Check out <a href="https://lalithbuilds.github.io/episodai/">EpisodAI</a> — our official MCP Python SDK engine with 15 tools and 73/73 passing tests.
     </div>
 
     <a href="https://github.com/lalithbuilds/episoda-core-mcp" class="btn">View on GitHub</a>
@@ -87,17 +87,19 @@
     <section aria-labelledby="faq" style="margin-top: 2rem;">
       <h2 id="faq">FAQ: local MCP memory</h2>
       <h3>What is Episoda Core MCP?</h3>
-      <p>It is a zero-dependency local memory server for AI coding agents. It uses the Model Context Protocol over stdio and SQLite FTS5 for persistent keyword retrieval.</p>
+      <p>It is a zero-dependency local memory server for AI coding agents. It exposes 6 MCP tools over stdio, uses SQLite FTS5 + BM25 with LIKE fallback, includes the <code>engram.py</code> CLI, and passes 44/44 unit tests and 14/14 live MCP protocol checks.</p>
       <h3>Does it need cloud APIs, Docker, or a vector database?</h3>
-      <p>No. It runs with Python 3 standard-library modules and SQLite, so project context can remain on the developer's machine.</p>
+      <p>No. It runs offline with Python 3 standard-library modules and local SQLite with zero telemetry.</p>
       <h3>Which clients can connect?</h3>
       <p>Any MCP-compatible client can use it, including Claude Code, Claude Desktop, Cursor, Windsurf, and Zed.</p>
     </section>
 
-    <h2 style="margin-top: 2rem;">⚡ Quickstart (Claude Code)</h2>
-    <pre><code>claude mcp add episoda python3 /path/to/episoda-core-mcp/server.py</code></pre>
+    <h2 style="margin-top: 2rem;">⚡ Quickstart (Claude Code &amp; CLI)</h2>
+    <pre><code>claude mcp add episoda-core python3 /path/to/episoda-core-mcp/server.py
+python3 engram.py stats
+python3 -m pytest -q</code></pre>
 
-    <p style="margin-top: 3rem; color: var(--muted); font-size: 0.85rem;">MIT Licensed · Created by <a href="https://lalithbuilds.github.io/about.html" style="color: #58a6ff;">Lalith Alpuri</a> (also written Alpuri Lalith)</p>
+    <p style="margin-top: 3rem; color: var(--muted); font-size: 0.85rem;">MIT Licensed · Created by <a href="https://lalithbuilds.github.io/about.html" style="color: #58a6ff;">Lalith Alpuri</a></p>
   </div>
 </body>
 </html>
