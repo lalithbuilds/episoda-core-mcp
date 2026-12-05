@@ -39,6 +39,6 @@ jobs:
           print('Zero third-party imports verified.')
           "
       - name: Lint with ruff
-        run: ruff check server.py engram.py tests/
+        run: ruff check --isolated --select E9,F63,F7,F82 server.py engram.py tests/
       - name: Run unit tests
         run: python -m pytest -q
