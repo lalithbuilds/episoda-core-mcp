@@ -1,0 +1,6 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": ["lalithbuilds"],
+  "name": "Episoda Core MCP",
+  "description": "Zero-dependency, offline pure-stdlib Python MCP memory server using SQLite FTS5 + BM25 with LIKE fallback."
+}

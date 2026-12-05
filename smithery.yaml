@@ -1,0 +1,14 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      ENGRAM_DB_PATH:
+        type: string
+        description: Path to the local SQLite database file (optional).
+  commandFunction: |-
+    (config) => ({
+      command: 'python3',
+      args: ['server.py'],
+      env: config.ENGRAM_DB_PATH ? { ENGRAM_DB_PATH: config.ENGRAM_DB_PATH } : {}
+    })
