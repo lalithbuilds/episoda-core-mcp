@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ENGRAM MCP SERVER v1.1.0 — PONYTAIL EDITION (Aug 2026)
+ENGRAM MCP SERVER v1.1.1 — PONYTAIL EDITION (Aug 2026)
 Zero bloat. Zero cloud. Pure SQLite Standard Library.
 """
 
@@ -506,7 +506,7 @@ def handle(msg):
                 "result": {
                     "protocolVersion": "2024-11-05",
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "episoda-core-mcp", "version": "1.1.0"},
+                    "serverInfo": {"name": "episoda-core-mcp", "version": "1.1.1"},
                 },
             }
         )
@@ -610,7 +610,7 @@ def handle(msg):
 
 
 def main():
-    sys.stderr.write("[episoda-core-mcp v1.1.0] Booting...\n")
+    sys.stderr.write("[episoda-core-mcp v1.1.1] Booting...\n")
     if len(sys.argv) > 1:
         if sys.argv[1] == "--diagnostics":
             try:

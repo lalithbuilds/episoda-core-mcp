@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "episoda-core-mcp"
-version = "1.1.0"
+version = "1.1.1"
 description = "Zero-dependency pure-stdlib Python MCP memory server with 6 tools, SQLite FTS5 + BM25, and LIKE fallback."
 readme = "README.md"
 license = { text = "MIT" }

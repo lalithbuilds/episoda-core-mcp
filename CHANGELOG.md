@@ -5,6 +5,13 @@ All notable changes to Episoda Core MCP will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-11
+
+### Fixed
+- `serverInfo` version now reports 1.1.1 (was stale 1.0.0 in published artifact)
+- Smithery launch path corrected to `src/episoda_core_mcp/server.py`
+- Docs: 48-test counts, Python 3.10+ floor, registry-native `server.json`
+
 ## [Unreleased]
 
 ### Changed
