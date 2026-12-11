@@ -21,7 +21,7 @@ if __name__ == "__main__":
     _bench_db.parent.mkdir(parents=True, exist_ok=True)
     os.environ["ENGRAM_DB_PATH"] = str(_bench_db)
 
-import server  # Engram's server module
+from episoda_core_mcp import server  # Engram's server module
 
 
 def now():

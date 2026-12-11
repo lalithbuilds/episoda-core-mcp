@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 temp_dir = tempfile.TemporaryDirectory()
 os.environ["ENGRAM_DB_PATH"] = str(Path(temp_dir.name) / "test_memory.db")
 
-import server
+from episoda_core_mcp import server
 
 class TestEbbinghaus(unittest.TestCase):
     def setUp(self):

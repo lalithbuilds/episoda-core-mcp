@@ -19,7 +19,7 @@ if __name__ == "__main__":
     os.environ["ENGRAM_DB_PATH"] = str(_bench_db)
 
 
-import server
+from episoda_core_mcp import server
 
 
 def insert_scored_memory(conn, content, category="test", importance=7):

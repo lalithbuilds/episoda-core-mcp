@@ -16,7 +16,7 @@ if str(REPO_ROOT) not in sys.path:
 _TEMP_DIR = tempfile.TemporaryDirectory()
 os.environ["ENGRAM_DB_PATH"] = str(Path(_TEMP_DIR.name) / "hardening.db")
 
-import server
+from episoda_core_mcp import server
 
 
 class TestHardening(unittest.TestCase):

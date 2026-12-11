@@ -11,8 +11,8 @@ from unittest.mock import patch
 temp_dir = tempfile.TemporaryDirectory()
 os.environ["ENGRAM_DB_PATH"] = str(Path(temp_dir.name) / "test_memory.db")
 
-import engram
-import server
+from episoda_core_mcp import engram
+from episoda_core_mcp import server
 
 
 class TestSafeInt(unittest.TestCase):

@@ -14,7 +14,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from engram import cmd_list
+from episoda_core_mcp.engram import cmd_list
 
 
 class TestListJson(unittest.TestCase):
@@ -23,7 +23,7 @@ class TestListJson(unittest.TestCase):
         args = MagicMock()
         args.json = True
 
-        with patch("server.get_db") as mock_db:
+        with patch("episoda_core_mcp.server.get_db") as mock_db:
             mock_conn = MagicMock()
             mock_conn.execute.return_value.fetchall.return_value = []
             mock_db.return_value = mock_conn
@@ -39,7 +39,7 @@ class TestListJson(unittest.TestCase):
         args = MagicMock()
         args.json = True
 
-        with patch("server.get_db") as mock_db:
+        with patch("episoda_core_mcp.server.get_db") as mock_db:
             mock_conn = MagicMock()
             mock_row = {
                 "id": "abc123456789",

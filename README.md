@@ -3,7 +3,7 @@
 [![CI](https://github.com/lalithbuilds/episoda-core-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/lalithbuilds/episoda-core-mcp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/)
-[![Dependencies: Zero](https://img.shields.io/badge/dependencies-zero%20(stdlib%20only)-brightgreen.svg)](server.py)
+[![Dependencies: Zero](https://img.shields.io/badge/dependencies-zero%20(stdlib%20only)-brightgreen.svg)](src/episoda_core_mcp/server.py)
 
 ![Episoda Core MCP Demo](assets/demo.gif)
 
@@ -23,6 +23,14 @@ Built and maintained by [Lalith Alpuri](https://github.com/lalithbuilds) ([profi
 
 ## Quickstart (Verified)
 
+### 0. Install from PyPI
+
+```bash
+pip install episoda-core-mcp
+# or run without installing:
+uvx episoda-core-mcp
+```
+
 ### 1. Clone and run tests
 
 ```bash
@@ -34,9 +42,9 @@ python3 -m pytest -q
 ### 2. Use the `engram.py` CLI
 
 ```bash
-python3 engram.py save "We use pnpm for frontend package management." --category project --importance 8
-python3 engram.py search "frontend package manager"
-python3 engram.py stats
+python3 src/episoda_core_mcp/engram.py save "We use pnpm for frontend package management." --category project --importance 8
+python3 src/episoda_core_mcp/engram.py search "frontend package manager"
+python3 src/episoda_core_mcp/engram.py stats
 ```
 
 Supported `engram.py` subcommands: `save`, `search`, `recall`, `list`, `stats`, `delete`, `export`, `import`, `tui`.
@@ -59,7 +67,7 @@ Add `server.py` (JSON-RPC `2.0` over stdio, enforcing `initialize` handshake) to
   "mcpServers": {
     "episoda-core": {
       "command": "python3",
-      "args": ["/absolute/path/to/episoda-core-mcp/server.py"],
+      "args": ["/absolute/path/to/episoda-core-mcp/src/episoda_core_mcp/server.py"],
       "env": {
         "ENGRAM_DB_PATH": "/absolute/path/to/project-memory.db"
       }

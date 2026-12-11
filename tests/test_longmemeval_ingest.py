@@ -14,7 +14,7 @@ if str(REPO_ROOT) not in sys.path:
 _TEMP_DIR = tempfile.TemporaryDirectory()
 os.environ["ENGRAM_DB_PATH"] = str(Path(_TEMP_DIR.name) / "ingest.db")
 
-import server
+from episoda_core_mcp import server
 from benchmark.benchmark_longmemeval import ingest_memory
 
 

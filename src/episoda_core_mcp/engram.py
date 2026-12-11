@@ -16,7 +16,10 @@ import datetime
 import re
 import sys
 
-import server
+try:
+    from episoda_core_mcp import server
+except ImportError:  # direct-script run from inside the package dir
+    import server
 
 
 def get_db():

@@ -25,8 +25,8 @@ jobs:
           python -c "
           import ast, sys
           stdlib = sys.stdlib_module_names
-          local = {'server', 'engram'}
-          for f in ['server.py', 'engram.py']:
+          local = {'server', 'engram', 'episoda_core_mcp'}
+          for f in ['src/episoda_core_mcp/server.py', 'src/episoda_core_mcp/engram.py']:
               tree = ast.parse(open(f).read())
               for node in ast.walk(tree):
                   if isinstance(node, ast.Import):
@@ -39,6 +39,6 @@ jobs:
           print('Zero third-party imports verified.')
           "
       - name: Lint with ruff
-        run: ruff check --isolated --select E9,F63,F7,F82 server.py engram.py tests/
+        run: ruff check --isolated --select E9,F63,F7,F82 src/episoda_core_mcp/server.py src/episoda_core_mcp/engram.py tests/
       - name: Run unit tests
         run: python -m pytest -q

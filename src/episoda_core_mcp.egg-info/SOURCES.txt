@@ -1,0 +1,16 @@
+LICENSE
+README.md
+pyproject.toml
+src/episoda_core_mcp/__init__.py
+src/episoda_core_mcp/engram.py
+src/episoda_core_mcp/server.py
+src/episoda_core_mcp.egg-info/PKG-INFO
+src/episoda_core_mcp.egg-info/SOURCES.txt
+src/episoda_core_mcp.egg-info/dependency_links.txt
+src/episoda_core_mcp.egg-info/entry_points.txt
+src/episoda_core_mcp.egg-info/top_level.txt
+tests/test_correctness.py
+tests/test_hardening.py
+tests/test_import_executemany.py
+tests/test_list_json.py
+tests/test_longmemeval_ingest.py

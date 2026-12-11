@@ -19,8 +19,8 @@ if str(REPO_ROOT) not in sys.path:
 _TEMP_DIR = tempfile.TemporaryDirectory()
 os.environ["ENGRAM_DB_PATH"] = str(Path(_TEMP_DIR.name) / "correctness.db")
 
-import engram
-import server
+from episoda_core_mcp import engram
+from episoda_core_mcp import server
 from benchmark.benchmark_custom import insert_scored_memory
 from benchmark.benchmark_longmemeval import answer_in_text
 
@@ -189,7 +189,7 @@ class TestCorrectness(unittest.TestCase):
         env = os.environ.copy()
         env["ENGRAM_DB_PATH"] = str(Path(_TEMP_DIR.name) / "usage.db")
         result = subprocess.run(
-            [sys.executable, str(REPO_ROOT / "server.py"), "--bogus"],
+            [sys.executable, str(REPO_ROOT / "src" / "episoda_core_mcp" / "server.py"), "--bogus"],
             cwd=REPO_ROOT,
             env=env,
             capture_output=True,
