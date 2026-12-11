@@ -8,7 +8,7 @@ Thank you for contributing! Episoda Core MCP is intentionally **zero-dependency 
 git clone https://github.com/lalithbuilds/episoda-core-mcp.git
 cd episoda-core-mcp
 python3 -m pytest -q
-ruff check server.py engram.py tests/
+ruff check src/episoda_core_mcp/ tests/
 ```
 
 ## Rules for Contributors
@@ -19,6 +19,6 @@ ruff check server.py engram.py tests/
 
 ## Good First Issues
 
-1. Add MCP `notifications/cancelled` cancellation-token tracking for in-flight search queries.
+1. Track cancellation of in-flight tool calls — `notifications/cancelled` is currently accepted as a no-op in `server.py`; surface real cancellation state.
 2. Add `engram.py tui` keyboard shortcut help overlay (`?`).
 3. Add a CLI `--limit` validation test for `engram.py search` with `0` and negative values.

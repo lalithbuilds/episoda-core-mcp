@@ -1,3 +1,5 @@
+name: episoda-core-mcp
+version: 1.1.0
 startCommand:
   type: stdio
   configSchema:
@@ -9,6 +11,6 @@ startCommand:
   commandFunction: |-
     (config) => ({
       command: 'python3',
-      args: ['server.py'],
+      args: ['src/episoda_core_mcp/server.py'],
       env: config.ENGRAM_DB_PATH ? { ENGRAM_DB_PATH: config.ENGRAM_DB_PATH } : {}
     })

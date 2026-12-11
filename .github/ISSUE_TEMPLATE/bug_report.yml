@@ -1,11 +1,11 @@
 name: "🐛 Bug Report"
-description: "Report a bug or unexpected behavior in engram-mcp"
+description: "Report a bug or unexpected behavior in episoda-core-mcp"
 title: "[BUG]: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
-      value: "Thanks for reporting an issue with engram-mcp!"
+      value: "Thanks for reporting an issue with episoda-core-mcp!"
   - type: dropdown
     id: client
     attributes:

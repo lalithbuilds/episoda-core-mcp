@@ -5,6 +5,14 @@ All notable changes to Episoda Core MCP will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- CI matrix now tests Python 3.11/3.12 on ubuntu/macos; the package floor remains `requires-python = ">=3.10"`.
+
+### Fixed
+- Docs accuracy pass: 48/48 test counts, Python 3.10+ floor badge, `src/episoda_core_mcp/` launch paths, dead discussions link, and stale `v1.0.0` version strings in `server.py`.
+
 ## [v1.1.0] - 2026-09-08
 
 ### Fixed

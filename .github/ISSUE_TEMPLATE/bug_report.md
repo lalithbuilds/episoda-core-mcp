@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Something is broken in engram-mcp
+about: Something is broken in episoda-core-mcp
 title: "bug: "
 labels: bug
 assignees: lalithbuilds
@@ -10,7 +10,7 @@ assignees: lalithbuilds
 A clear description of the bug.
 
 **Steps to reproduce**
-1. Run `python3 engram.py ...`
+1. Run `python3 src/episoda_core_mcp/engram.py ...`
 2. See error
 
 **Expected behavior**

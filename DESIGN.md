@@ -1,11 +1,11 @@
-# DESIGN.md — engram-mcp
+# DESIGN.md — episoda-core-mcp
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=ff79c6&height=2&width=100%"/>
 
 
 > One file. Four decisions. Each one explains what I chose, what I rejected, and why.
 
-Engram is a memory layer for LLM agents. It exposes 6 tools over MCP (Model Context Protocol) and persists everything to a single SQLite file on disk. No cloud, no embedding service, no runtime dependencies beyond the Python standard library. The whole server is ~560 lines of self-contained, defensive standard-library Python.
+Engram is a memory layer for LLM agents. It exposes 6 tools over MCP (Model Context Protocol) and persists everything to a single SQLite file on disk. No cloud, no embedding service, no runtime dependencies beyond the Python standard library. The whole server is 662 lines of self-contained, defensive standard-library Python.
 
 The design is intentionally boring. Every choice below was made to keep the system debuggable by a single developer at 2 AM.
 
@@ -13,14 +13,14 @@ The design is intentionally boring. Every choice below was made to keep the syst
 
 ## 1. Why SHA1-content-addressed dedup (not a separate `dedupe` table)
 
-**Decision.** The memory ID is `sha1(content)[:12]`. The `memories.id` column is `PRIMARY KEY`, so re-saving the same content hits the same row instead of creating a duplicate.
+**Decision.** The memory ID is `sha1(content)[:16]`. The `memories.id` column is `PRIMARY KEY`, so re-saving the same content hits the same row instead of creating a duplicate.
 
 **What I rejected.**
 - A separate `dedupe` job that scans for similar content (slow, fuzzy, requires embedding).
 - A `UNIQUE(content)` constraint (works, but locks comparison to exact bytes — whitespace differences create false duplicates).
 - A `created_at` field inside the hash (this was the v1 bug — it made every save unique).
 
-**Why.** Content-addressed IDs give dedup for free as a side effect of the primary key. The hash is 12 chars because collisions at 48 bits across a personal memory store (~10k rows) are statistically irrelevant. If Engram ever scales to millions of rows, bump to 16 chars — no schema migration needed.
+**Why.** Content-addressed IDs give dedup for free as a side effect of the primary key. The hash is 16 chars: collisions at 64 bits across a personal memory store (~10k rows — and well beyond) are statistically irrelevant.
 
 **Trade-off.** Identical content with different `tags` or `category` collapses into one row. The newer write wins on those fields via `ON CONFLICT DO UPDATE`. If you need versioned memories, this is the wrong primitive.
 
@@ -43,7 +43,7 @@ The design is intentionally boring. Every choice below was made to keep the syst
 
 ## 3. Why FTS5 (not vector embeddings, not pg_trgm)
 
-**Decision.** `CREATE VIRTUAL TABLE memories_fts USING fts5(id, content, tokenize='porter unicode61')`. The `porter` stemmer handles English morphology ("running" → "run"); `unicode61` handles non-ASCII. Search uses `MATCH` with `ORDER BY bm25(memories_fts, 0, 10) * importance * EXP(...)`. This combines explicit BM25 weighting (prioritizing the content column), manually assigned importance, and an Ebbinghaus exponential time-decay function, joined back to the main `memories` table for importance scaling. We boost high-importance memories by scaling the negative FTS5 match score (`rank`), striking a perfect mathematical balance between textual relevance and manually assigned value.
+**Decision.** `CREATE VIRTUAL TABLE memories_fts USING fts5(id, content, tokenize='porter unicode61')`. The `porter` stemmer handles English morphology ("running" → "run"); `unicode61` handles non-ASCII. Search uses `MATCH` with `ORDER BY bm25(memories_fts, 0, 10) * importance * EXP(...)`. This combines explicit BM25 weighting (prioritizing the content column), manually assigned importance, and an exponential recency factor (importance itself decays linearly — see the Architecture summary), joined back to the main `memories` table for importance scaling. We boost high-importance memories by scaling the negative FTS5 match score (`rank`), striking a perfect mathematical balance between textual relevance and manually assigned value.
 
 **What I rejected.**
 - **Vector embeddings (chromadb, faiss, pgvector).** Rejected for three reasons: (1) adds a runtime dependency and ~200MB of model weights, (2) embedding inference at ingestion costs ~50ms per row — kills batch throughput, (3) semantic search is overkill for a personal memory store where the user remembers the *words* they saved, not the *vibe*. If you save "deploy script for staging," you'll search "deploy," not "release procedure." FTS5 wins on that query and costs nothing.
@@ -79,7 +79,7 @@ The design is intentionally boring. Every choice below was made to keep the syst
 
 **Why.** MCP is the only choice that gives me agent-host interop for free. The protocol is small enough to implement by hand in ~40 lines (see `handle()` in `server.py`). No SDK dependency.
 
-**Trade-off.** MCP is young (the spec is at `2024-11-05`). If the protocol changes, Engram's `initialize` response needs updating. Pinned version makes this explicit.
+**Trade-off.** MCP is young (the spec is at `2024-11-05`). If the protocol changes, Engram's `initialize` response needs updating. Pinned version makes this explicit. (Newer spec revisions have been published since; the pinned `2024-11-05` remains interoperable for stdio clients.)
 
 ---
 
@@ -89,21 +89,21 @@ The design is intentionally boring. Every choice below was made to keep the syst
 LLM host (Claude / Cursor / Zed)
         │  JSON-RPC 2.0 over stdio
         ▼
-  engram-mcp server.py  (~280 lines, stdlib only)
+  episoda-core-mcp server.py  (662 lines, stdlib only)
         │  parameterized SQL via sqlite3
         ▼
   ~/engram-mcp/memory.db  (SQLite + WAL + FTS5)
-        ├── memories       (PK: sha1(content)[:12])
+        ├── memories       (PK: sha1(content)[:16])
         ├── memories_fts   (FTS5, porter+unicode61)
         └── triggers       (Native SQLite FTS sync)
 ```
 
-Six tools: `memory_auto_context` (session boot), `memory_smart_search` (keyword), `memory_save`, `memory_save_block`, `memory_delete`, `memory_stats`. Auto-decay uses an Ebbinghaus exponential time-decay algorithm. Search rankings are dynamically penalized based on the time since the memory was last accessed.
+Six tools: `memory_auto_context` (session boot), `memory_smart_search` (keyword), `memory_save`, `memory_save_block`, `memory_delete`, `memory_stats`. Auto-decay is linear: after 30 days without access, importance drops by 1 per day down to a floor of 1. Search rankings additionally weight recency with an exponential factor.
 
 ## Known limitations
 
 1. **FTS5 is keyword-only.** No semantic recall. See §3.
-2. **Decay is per-process.** Each `engram-mcp` process keeps its own `_LAST_DECAY_RUN` timestamp. Two simultaneous MCP servers will both run decay within the same hour — wasted work, not corruption (the UPDATE is idempotent given the `updated_at` guard).
+2. **Decay is per-process.** Each `episoda-core-mcp` process keeps its own `_LAST_DECAY_RUN` timestamp. Two simultaneous MCP servers will both run decay within the same hour — wasted work, not corruption (the UPDATE is idempotent given the `updated_at` guard).
 3. **Single-writer ceiling.** SQLite handles ~50-100 writes/sec. For a personal memory layer this is infinite headroom. For a multi-tenant service it's a wall.
 4. **No auth.** The MCP server trusts its host. Don't expose the stdio bridge over a network.
 
