@@ -1,3 +1,0 @@
-[console_scripts]
-engram = episoda_core_mcp.engram:main
-episoda-core-mcp = episoda_core_mcp.server:main

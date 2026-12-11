@@ -11,3 +11,7 @@ benchmark/data/
 longmemeval_results.json
 *.db.bak
 *.bak
+
+# Build artifacts
+dist/
+*.egg-info/
