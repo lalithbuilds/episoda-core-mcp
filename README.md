@@ -47,7 +47,7 @@ uvx episoda-core-mcp
 
 **Episoda Core MCP is a zero-dependency, offline pure-stdlib Python MCP memory server exposing 6 stdio tools; SQLite FTS5 + BM25 search (`LIKE` fallback); local-first SQLite; zero telemetry.**
 
-Built and maintained by [Lalith Alpuri](https://github.com/lalithbuilds) ([profile](https://lalithbuilds.github.io/about.html)). If you need `sqlite-vec` ANN embeddings, a knowledge graph, or Obsidian ingestion, see [EpisodAI](https://github.com/lalithbuilds/episodai).
+Built and maintained by [Lalith Alpuri](https://github.com/lalithbuilds) ([profile](https://lalithbuilds.github.io/about.html)). If you need `sqlite-vec` ANN embeddings, a knowledge graph, or Obsidian ingestion, see [EpisodAI](https://github.com/lalithbuilds/episodai). Independently benchmarked by [membench-mcp](https://github.com/lalithbuilds/membench-mcp) — recall@5 1.0, junk_hit_rate 0.0, duplicate_amplification 0.0 (hash-ID dedup verified), search p50 1.94 ms on the neutral leaderboard ([live](https://lalithbuilds.github.io/membench-mcp/leaderboard.html)).
 
 ---
 
