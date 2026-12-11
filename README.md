@@ -5,6 +5,16 @@
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/)
 [![Dependencies: Zero](https://img.shields.io/badge/dependencies-zero%20(stdlib%20only)-brightgreen.svg)](src/episoda_core_mcp/server.py)
 
+**MIT · zero dependencies · fully offline · zero telemetry · CI-verified · maintained 2026-12**
+
+**30-second start:**
+
+```bash
+pip install episoda-core-mcp
+# or run without installing:
+uvx episoda-core-mcp
+```
+
 ![Episoda Core MCP Demo](assets/demo.gif)
 
 **Episoda Core MCP is a zero-dependency, offline pure-stdlib Python MCP memory server with 6 stdio tools, SQLite FTS5 + BM25 search with `LIKE` fallback, and a test-verified local-first SQLite architecture with zero telemetry.**
@@ -21,15 +31,20 @@ Built and maintained by [Lalith Alpuri](https://github.com/lalithbuilds) ([profi
 
 ---
 
+## Verified benchmarks
+
+Measured on `ubuntu-latest` / Python 3.12, auto-run weekly by GitHub Actions (last updated 2026-12-07):
+
+| Operation | Count | Per-op |
+| :--- | ---: | ---: |
+| Save (FTS5 insert) | 1,000 | 0.009 ms |
+| Search (FTS5 MATCH) | 100 | 0.021 ms |
+
+Zero API cost: $0 per operation — local SQLite, no embeddings, no network round-trip. Full methodology and reruns: [BENCHMARKS.md](BENCHMARKS.md).
+
+---
+
 ## Quickstart (Verified)
-
-### 0. Install from PyPI
-
-```bash
-pip install episoda-core-mcp
-# or run without installing:
-uvx episoda-core-mcp
-```
 
 ### 1. Clone and run tests
 
@@ -58,9 +73,33 @@ export ENGRAM_DB_PATH="$HOME/.episoda-core/my-project.db"
 python3 engram.py stats
 ```
 
-### 4. Connect to an MCP Client
+---
 
-Add `server.py` (JSON-RPC `2.0` over stdio, enforcing `initialize` handshake) to your MCP client config:
+## Connect your client
+
+**Claude Code CLI** — one command:
+
+```bash
+claude mcp add episoda-core -- uvx episoda-core-mcp
+```
+
+**Cursor / Codex / ChatGPT** — add the `uvx` form to your `mcpServers` JSON:
+
+```json
+{
+  "mcpServers": {
+    "episoda-core": {
+      "command": "uvx",
+      "args": ["episoda-core-mcp"],
+      "env": {
+        "ENGRAM_DB_PATH": "/absolute/path/to/project-memory.db"
+      }
+    }
+  }
+}
+```
+
+**Local clone (no install)** — add `server.py` (JSON-RPC `2.0` over stdio, enforcing `initialize` handshake) to your MCP client config:
 
 ```json
 {
@@ -122,9 +161,8 @@ Unaccessed memories undergo **linear decay**: after 30 days without access, `ser
 
 ---
 
-## Roadmap & Benchmarks
+## Roadmap
 
-- See [BENCHMARKS.md](BENCHMARKS.md) for reproducible `N=1k/10k/50k` save/search latency and `recall@5` results.
 - See [CONTRIBUTING.md](CONTRIBUTING.md) for good-first-issues and development guidelines.
 
 ## License
