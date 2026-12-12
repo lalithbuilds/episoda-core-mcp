@@ -6,6 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Dependencies: Zero](https://img.shields.io/badge/dependencies-zero%20(stdlib%20only)-brightgreen.svg)](src/episoda_core_mcp/server.py)
 [![MCP](https://img.shields.io/badge/MCP-stdio%20%C2%B7%20protocol%202024--11--05-blueviolet)](https://modelcontextprotocol.io/)
+[![Glama: try it live](https://img.shields.io/badge/Glama-try%20it%20live-0EA5A5.svg)](https://glama.ai/mcp/servers/lalithbuilds/episoda-core-mcp)
 [![GitHub Stars](https://img.shields.io/github/stars/lalithbuilds/episoda-core-mcp?style=social)](https://github.com/lalithbuilds/episoda-core-mcp/stargazers)
 [![maintained](https://img.shields.io/badge/maintained-Dec%202026-brightgreen)](https://github.com/lalithbuilds/episoda-core-mcp/commits)
 
