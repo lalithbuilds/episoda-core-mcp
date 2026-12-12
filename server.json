@@ -1,22 +1,31 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.lalithbuilds/episoda-core-mcp",
-  "title": "Episoda Core MCP",
-  "description": "Zero-dependency pure-stdlib Python MCP memory server with 6 tools, SQLite FTS5 + BM25, and LIKE fallback.",
-  "version": "1.1.0",
+  "description": "Zero-dependency memory MCP server on Python stdlib: SQLite FTS5 + BM25, offline, no API keys.",
+  "version": "1.1.1",
   "packages": [
     {
       "registryType": "pypi",
-      "registryBaseUrl": "https://pypi.org",
       "identifier": "episoda-core-mcp",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "transport": {
         "type": "stdio"
-      }
+      },
+      "environmentVariables": [
+        {
+          "description": "Optional path for the local SQLite database file",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false,
+          "name": "ENGRAM_DB_PATH"
+        }
+      ]
     }
   ],
   "repository": {
-    "source": "github",
-    "url": "https://github.com/lalithbuilds/episoda-core-mcp"
-  }
+    "url": "https://github.com/lalithbuilds/episoda-core-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://lalithbuilds.github.io/episoda-core-mcp/",
+  "license": "MIT"
 }
