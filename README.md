@@ -260,3 +260,7 @@ MIT — See [LICENSE](LICENSE).
 Built and maintained by [Lalith Alpuri](https://github.com/lalithbuilds) · The full stack: [EpisodAI](https://github.com/lalithbuilds/episodai) (flagship: `sqlite-vec` ANN + graph RRF memory) · [lalithbuilds.github.io](https://lalithbuilds.github.io/) (all projects)
 
 If this saves you time, a star ⭐ helps others find it.
+
+---
+
+MCP registry name: `mcp-name: io.github.lalithbuilds/episoda-core-mcp`
