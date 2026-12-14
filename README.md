@@ -44,7 +44,7 @@ uvx episoda-core-mcp
 
 ---
 
-![Episoda Core MCP Demo](assets/demo.gif)
+![Episoda Core MCP Demo](assets/demo.gif?v=2)
 
 **Episoda Core MCP is a zero-dependency, offline pure-stdlib Python MCP memory server exposing 6 stdio tools; SQLite FTS5 + BM25 search (`LIKE` fallback); local-first SQLite; zero telemetry.**
 

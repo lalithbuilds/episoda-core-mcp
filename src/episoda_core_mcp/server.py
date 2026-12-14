@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ENGRAM MCP SERVER v1.1.1 — PONYTAIL EDITION (Aug 2026)
+Episoda Core MCP server — PONYTAIL EDITION (Aug 2026)
 Zero bloat. Zero cloud. Pure SQLite Standard Library.
 """
 
