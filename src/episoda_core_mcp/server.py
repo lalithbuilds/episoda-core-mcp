@@ -506,7 +506,7 @@ def handle(msg):
                 "result": {
                     "protocolVersion": "2024-11-05",
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "episoda-core-mcp", "version": "1.1.1"},
+                    "serverInfo": {"name": "episoda-core-mcp", "version": "1.1.2"},
                 },
             }
         )
@@ -610,7 +610,7 @@ def handle(msg):
 
 
 def main():
-    sys.stderr.write("[episoda-core-mcp v1.1.1] Booting...\n")
+    sys.stderr.write("[episoda-core-mcp v1.1.2] Booting...\n")
     if len(sys.argv) > 1:
         if sys.argv[1] == "--diagnostics":
             try:
