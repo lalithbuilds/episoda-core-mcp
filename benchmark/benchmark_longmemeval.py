@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-LongMemEval Benchmark for Engram MCP
+LongMemEval Benchmark for Episoda Core MCP
 Measures retrieval accuracy (R@5, R@10, etc.)
 """
 
@@ -11,7 +11,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-# Import Engram's core functions
+# Import the Episoda Core MCP server functions
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 # Isolate the benchmark DB only when this file is executed directly.
@@ -21,7 +21,7 @@ if __name__ == "__main__":
     _bench_db.parent.mkdir(parents=True, exist_ok=True)
     os.environ["ENGRAM_DB_PATH"] = str(_bench_db)
 
-from episoda_core_mcp import server  # Engram's server module
+from episoda_core_mcp import server  # Episoda Core MCP server module
 
 
 def now():
