@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 🚀 Engram Alpha (Hardware AMX Vector & Graph Memory)
-    url: https://github.com/lalithbuilds/engram-alpha-mcp
-    about: Looking for semantic vector embeddings, Apple AMX acceleration, or Obsidian graph sync? Check out Engram Alpha.
+  - name: 🧠 EpisodAI (Hybrid Retrieval & Obsidian Workflows)
+    url: https://github.com/lalithbuilds/episodai
+    about: Need the richer local memory engine with hybrid retrieval and Obsidian workflows? See EpisodAI. This repository is the lightweight SQLite FTS5 edition.
   - name: 💬 GitHub Discussions & Questions
     url: https://github.com/lalithbuilds/episoda-core-mcp/discussions
     about: Ask questions, share workflows, and discuss AI agent memory setups.
