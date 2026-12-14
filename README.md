@@ -12,7 +12,7 @@
 
 ## ⚡ Headline
 
-> **The only true zero-dependency MCP memory server in its class — pure stdlib, fully offline** (pyproject.toml `dependencies = []`, CI-enforced AST import gate; see the [comparison table](#competitive-comparison-github-stars-as-of-2026-12-11)) · **48/48 tests passing** (full `pytest -q` run, 2026-12-11) · **MIT-licensed SQLite FTS5 + BM25 memory with `LIKE` fallback** ([LICENSE](LICENSE); `memory_smart_search` in `server.py`)
+> **A local, zero-dependency MCP memory server** — pure Python standard library, SQLite FTS5 + BM25 search, and offline operation. Run `python3 -m pytest -q` locally; current CI status is in the [GitHub Actions workflow](.github/workflows/ci.yml).
 
 **MIT · zero dependencies · fully offline · zero telemetry · CI-verified · maintained through 2026-12**
 
@@ -38,7 +38,7 @@ uvx episoda-core-mcp
 - [🆕 What's new in 1.1.0](#-whats-new-in-110)
 - [Troubleshooting](#troubleshooting)
 - [Honest Limitations](#honest-limitations)
-- [Competitive Comparison](#competitive-comparison-github-stars-as-of-2026-12-11)
+- [Related Projects in the Local Memory Stack](#related-projects-in-the-local-memory-stack)
 - [Roadmap](#roadmap)
 - [License](#license)
 
@@ -66,7 +66,7 @@ Built and maintained by [Lalith Alpuri](https://github.com/lalithbuilds), also w
 | :--- | :--- |
 | **6 MCP tools over stdio** | `memory_auto_context`, `memory_smart_search`, `memory_save`, `memory_save_block`, `memory_delete`, `memory_stats` (`TOOLS` registry in `server.py`; mirrored in `server.json`). |
 | **Zero runtime dependencies** | Pure Python standard library, CI-enforced (`pyproject.toml` `dependencies = []`; AST import gate in `ci.yml`). |
-| **48/48 tests passing** | Full `pytest -q` suite (21 in `tests/` + 27 CLI tests); CI runs it on Python 3.11/3.12 × ubuntu/macos. |
+| **Automated tests** | Run `python3 -m pytest -q`; CI covers Python 3.11/3.12 on Ubuntu and macOS. See the [current workflow](.github/workflows/ci.yml) for status. |
 | **Sub-millisecond operations** | 0.009 ms save / 0.021 ms search — raw SQLite FTS5 baseline, auto-refreshed weekly ([BENCHMARKS.md](BENCHMARKS.md)). |
 | **Linear memory decay** | −1 importance/day after 30 days without access, floor 1, hourly throttle (`server.py:93–100`). |
 | **Daily self-backups** | Native `sqlite3.backup()` → `memory.db.bak` with a 24h gate (`server.py:102–124`). |
@@ -233,16 +233,13 @@ Unaccessed memories undergo **linear decay**: after 30 days without access, `ser
 
 ---
 
-## Competitive Comparison (GitHub Stars as of 2026-12-11)
+## Related Projects in the Local Memory Stack
 
-| Feature | **Episoda Core MCP** | `mem0` (70,337 ★) | `cognee` (33,947 ★) | `letta` (25,711 ★) | `doobidoo/mcp-memory-service` (2,204 ★) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Dependencies** | **Zero (Python stdlib)** | Cloud / heavy stack | Heavy Python + LLM/graph deps | Full agent framework + DB | Python + `sqlite-vec` + ML stack |
-| **Offline / No API Keys** | **Yes (100% offline)** | Cloud-first / API keys | Needs LLM/embedding keys | Needs LLM API keys | Local, heavier ML install |
-| **Retrieval Engine** | SQLite FTS5 + BM25 (`LIKE` fallback) | Cloud vector / graph | Vector + graph | Multi-tier agent memory | `sqlite-vec` + graph |
-| **Privacy** | **Local SQLite, zero telemetry** | Hosted cloud option | Depends on LLM provider | Depends on LLM provider | Local SQLite |
-
----
+| Project | Role |
+|---|---|
+| **[Episoda Core MCP](https://github.com/lalithbuilds/episoda-core-mcp)** | Minimal offline agent memory using the Python standard library and SQLite FTS5. |
+| **[EpisodAI](https://github.com/lalithbuilds/episodai)** | Separate hybrid-memory system with vector, full-text, and graph retrieval. |
+| **[membench-mcp](https://github.com/lalithbuilds/membench-mcp)** | Reproducible behavior evaluation for MCP memory servers. |
 
 ## Roadmap
 
